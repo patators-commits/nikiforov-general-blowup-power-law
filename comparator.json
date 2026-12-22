@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NikiforovGeneralBlowup.beta_ceiling_one_third",
+    "NikiforovGeneralBlowup.k_box_failure_telescope_and_complement",
+    "NikiforovGeneralBlowup.coefficient_pos_and_scaling",
+    "NikiforovGeneralBlowup.potential_growth_extracts_blowup"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
