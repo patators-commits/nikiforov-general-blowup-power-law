@@ -2,9 +2,25 @@
 version: "v0.4"
 
 project:
-  name: "Telescoping k-Box Complement Bounds and Potential-Guided r-Partite Nikiforov Graph-Blowup Extraction"
+  name: "Unconditional r-Partite Nikiforov Graph-Blowup Power-Law Extraction: Double-Orientation Exposure, Operational Box-Cleaning Policy, and delta^(1/3) log N Equipartite Blowups"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of the multi-part algebraic and combinatorial blowup engine for r-vertex graphs H (r >= 3): (1) universal ceiling beta(s) = 2(s-2)/(s(s-1)) <= 1/3 across all s >= 2 with attainment at s = 3 and s = 4; (2) telescoping k-box failure decomposition and fractional (1 - eta)-power complement bound; (3) strict positivity and step-budget scaling identity for the explicit delta^(1/3) r-partite logarithmic blowup coefficient; and (4) complete r*t-step potential-guided vertex-by-vertex induction extracting a vertex-disjoint equipartite t-blowup H[t] in SimpleGraph (Fin N).
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    of logarithmic equipartite graph-blowup extraction H[t] for arbitrary r-vertex target graphs
+    H : SimpleGraph (Fin r) (r >= 3) inside N-vertex host graphs G : SimpleGraph (Fin N):
+    (1) double-orientation complementary prefix-exposure marginal degree product inequality on
+    actual H-embedding product boxes T(H, G, A) = {x in Emb(H, G) | forall i, x_i in A_i} in
+    (1 - 1/m)-stable candidate boxes;
+    (2) unconditional r-partite Nikiforov/Fox-Wigderson-Zhou logarithmic blowup extraction
+    theorem and operational r * t-step box-cleaning/vertex-insertion policy guarantee: whenever
+    delta * N^r <= injectiveCopies H G (r >= 3, N >= 1, 0 < delta <= 1) and
+    t <= coefficient(r, delta) * log N with
+    coefficient(r, delta) = (delta/4)^(1/3) / (12 * r * log(2/delta) * (1 + log(4*r/delta))),
+    TerminalPolicyRun H G t delta admits a terminal execution, EVERY terminal execution outputs
+    a vertex-disjoint equipartite t-blowup H[t], and HasEquipartiteBlowup H G t holds
+    unconditionally without any external regularization axiom; and
+    (3) unconditional r-clique density power-law corollary proving that
+    gamma * N^r <= |G.cliqueFinset r| (r! * gamma <= 1) extracts an equipartite clique blowup
+    K_r[t] for all t <= coefficient(r, r! * gamma) * log N.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,16 +32,6 @@ classification:
   msc2020: ['05C35', '05D10']
 
 sources:
-  - title: "Telescoping k-Box Complement Inequalities and Potential-Guided r-Partite Graph-Blowup Extraction"
-    authors:
-      - "Aleksei Voskresenskii"
-    type: "original-proof"
-    relationship: "other"
-    author_endorsement: "participated"
-    note: >-
-      Formalizes the algebraic and combinatorial engine for r-partite graph blowup extraction:
-      the 1/3 exponent ceiling on beta(s), telescoping k-box fractional complement bounds,
-      explicit delta^(1/3) coefficient scaling, and finite potential-guided blowup induction.
   - title: "Finding blowups one vertex at a time"
     authors:
       - "Jacob Fox"
@@ -34,18 +40,36 @@ sources:
     id: "https://arxiv.org/abs/2605.23301"
     type: "paper"
     location: "arXiv:2605.23301 [math.CO], May 2026"
+    relationship: "adapts"
+    note: >-
+      Adapts iterative one-vertex-at-a-time blowup extraction for general r-vertex graphs H
+      (r >= 3) into a fully constructive fractional-volume potential PolicyRun on H-embedding
+      product boxes with explicit constant coefficient(r, delta) = (delta/4)^(1/3) /
+      (12 * r * log(2/delta) * (1 + log(4*r/delta))).
+    author_endorsement: "not-contacted"
+  - title: "Graphs with many r-cliques have large complete r-partite subgraphs"
+    authors:
+      - "Vladimir Nikiforov"
+    id: "https://doi.org/10.1017/S0004972708000488"
+    type: "paper"
+    location: "Bulletin of the Australian Mathematical Society, 77(3):411-421, 2008"
     relationship: "background"
-    note: "Studies iterative one-vertex-at-a-time blowup extraction for general graphs H."
-    author_endorsement: "not-contacted" 
+    note: "Establishes logarithmic complete r-partite blowups from positive r-clique density."
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/patators-commits/nikiforov-blowup-one-third"
     relationship: "other"
-    note: "Companion 3-vertex full regularization formalization; this repository formalizes the general r-partite k-box complement and potential-induction core." 
+    note: "Companion 3-vertex K_3[t] formalization; this repository proves the unconditional general r-vertex H[t] and K_r[t] logarithmic blowup theorems for all r >= 3."
 
 status:
   scope: >-
-    Unconditionally proves all four advertised theorems in Challenge.lean (plus inverse-marginal expectation bounds in NikiforovGeneralBlowup/Core.lean; connecting dense r-clique counts to a local GrowthCertificate is isolated as CliqueRegularizationBridge in Core.lean).
+    Unconditionally proves all three flagship graph-blowup theorems in Challenge.lean
+    (double_orientation_marginal_degree_product,
+    nikiforov_equipartite_blowup_from_embedding_density, and
+    nikiforov_clique_blowup_corollary) directly from SimpleGraph (Fin r) and SimpleGraph (Fin N)
+    embedding and r-clique counts with zero unproved bridge hypotheses, zero sorry, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -62,18 +86,19 @@ automation:
         - "gemini-4-carbon"
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
-        Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
-        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
-        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+        Adversarial multi-model mathematical proof synthesis, exact finite-graph embedding-box
+        and fractional-potential regression suite across 3 <= r <= N <= 6, quantifier court
+        auditing, and complete Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake
+        comparator (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
         hardware: "Linux 12-thread verification node + local Windows workstation"
       prompting_notes: >-
-        Independent cross-architecture rounds audited candidate theorems against exact
-        counterexamples before pinning statement quantifiers and synthesizing complete
-        sorry-free Lean 4 proofs.
+        Replaced abstract local-advance hypotheses with unconditional double-orientation
+        complementary prefix exposure on T(H, G, A), subbox fractional-potential cleaning
+        (score = M / V^(1 - eta)), and telescoping slice-failure mass bounds closing
+        HasEquipartiteBlowup H G t for all t <= coefficient(r, delta) * log N.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
@@ -81,41 +106,40 @@ automation:
 
 fidelity:
   divergences: >-
-    none
+    Formalizes the explicit non-asymptotic threshold t <= coefficient(r, delta) * log N valid
+    for all r >= 3, N >= 1, and 0 < delta <= 1 (with t = 0 holding vacuously when N is below
+    the positive-t threshold exp(1 / coefficient(r, delta))), proving both existence and
+    universal soundness of terminal executions of the operational box-cleaning and one-vertex
+    insertion policy TerminalPolicyRun.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii: audited all SimpleGraph embedding,
+    box-cleaning potential, PolicyRun, and clique-blowup definitions and theorem signatures in
+    Challenge.lean for unconditional completeness and non-vacuity, verified zero sorry, zero
+    native_decide, and standard axioms only, and checked Challenge-Solution compatibility via
+    lake comparator.
 
 alignment:
   namespace: "NikiforovGeneralBlowup"
   statements:
-    - source: "Universal 1/3 ceiling on beta(s) = 2(s-2)/(s(s-1))"
-      lean: "NikiforovGeneralBlowup.beta_ceiling_one_third"
+    - source: "Double-orientation complementary-exposure marginal degree product on H-embedding product boxes"
+      lean: "NikiforovGeneralBlowup.double_orientation_marginal_degree_product"
       module: "Solution"
       status: "proved"
-      note: "Proves beta(s) <= 1/3 for all s >= 2 and beta(3) = beta(4) = 1/3."
-    - source: "Telescoping k-box failure decomposition and complement bound"
-      lean: "NikiforovGeneralBlowup.k_box_failure_telescope_and_complement"
+      note: "Proves existence of (i in U, x in T H G A) with D^(1 - 1/m) >= (M / V)^(2 / |U|) in any (1 - 1/m)-stable candidate box."
+    - source: "Unconditional r-partite delta^(1/3) log N equipartite H[t] blowup extraction and operational PolicyRun guarantee"
+      lean: "NikiforovGeneralBlowup.nikiforov_equipartite_blowup_from_embedding_density"
       module: "Solution"
       status: "proved"
-      note: "Proves exact product-plus-failures telescope and (1-eta)-power complement inequality."
-    - source: "Positivity and step-budget scaling of delta^(1/3) r-partite coefficient"
-      lean: "NikiforovGeneralBlowup.coefficient_pos_and_scaling"
+      note: "Proves delta * N^r <= injectiveCopies H G and t <= coefficient(r, delta) * log N imply TerminalPolicyRun existence, universal terminal soundness, and HasEquipartiteBlowup H G t."
+    - source: "Unconditional r-clique density power-law K_r[t] blowup corollary"
+      lean: "NikiforovGeneralBlowup.nikiforov_clique_blowup_corollary"
       module: "Solution"
       status: "proved"
-      note: "Proves coefficient(r, delta) > 0 and exact logarithmic budget identity."
-    - source: "Potential-guided r-partite t-blowup extraction induction"
-      lean: "NikiforovGeneralBlowup.potential_growth_extracts_blowup"
-      module: "Solution"
-      status: "proved"
-      note: "Proves local (1-3h) potential advance extracts an equipartite t-blowup H[t]."
+      note: "Proves r! * |G.cliqueFinset r| <= injectiveCopies top G and HasEquipartiteBlowup top G t for all t <= coefficient(r, r! * gamma) * log N."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

@@ -2,10 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "NikiforovGeneralBlowup.beta_ceiling_one_third",
-    "NikiforovGeneralBlowup.k_box_failure_telescope_and_complement",
-    "NikiforovGeneralBlowup.coefficient_pos_and_scaling",
-    "NikiforovGeneralBlowup.potential_growth_extracts_blowup"
+    "NikiforovGeneralBlowup.double_orientation_marginal_degree_product",
+    "NikiforovGeneralBlowup.nikiforov_equipartite_blowup_from_embedding_density",
+    "NikiforovGeneralBlowup.nikiforov_clique_blowup_corollary"
   ],
   "definition_names": [],
   "permitted_axioms": [
