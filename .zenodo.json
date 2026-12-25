@@ -1,0 +1,35 @@
+{
+  "title": "Unconditional r-Partite Nikiforov Graph-Blowup Power-Law Extraction: Double-Orientation Exposure, Operational Box-Cleaning Policy, and delta^(1/3) log N Equipartite Blowups",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of logarithmic equipartite graph-blowup extraction H[t] for arbitrary r-vertex target graphs H : SimpleGraph (Fin r) (r &gt;= 3) inside N-vertex host graphs G : SimpleGraph (Fin N): (1) double-orientation complementary prefix-exposure marginal degree product inequality on actual H-embedding product boxes T(H, G, A) = {x in Emb(H, G) | forall i, x_i in A_i} in (1 - 1/m)-stable candidate boxes; (2) unconditional r-partite Nikiforov/Fox-Wigderson-Zhou logarithmic blowup extraction theorem and operational r * t-step box-cleaning/vertex-insertion policy guarantee: whenever delta * N^r &lt;= injectiveCopies H G (r &gt;= 3, N &gt;= 1, 0 &lt; delta &lt;= 1) and t &lt;= coefficient(r, delta) * log N with coefficient(r, delta) = (delta/4)^(1/3) / (12 * r * log(2/delta) * (1 + log(4*r/delta))), TerminalPolicyRun H G t delta admits a terminal execution, EVERY terminal execution outputs a vertex-disjoint equipartite t-blowup H[t], and HasEquipartiteBlowup H G t holds unconditionally without any external regularization axiom; and (3) unconditional r-clique density power-law corollary proving that gamma * N^r &lt;= |G.cliqueFinset r| (r! * gamma &lt;= 1) extracts an equipartite clique blowup K_r[t] for all t &lt;= coefficient(r, r! * gamma) * log N.</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "math.CO",
+    "cs.DM",
+    "MSC 05C35",
+    "MSC 05D10"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/nikiforov-general-blowup-power-law",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
